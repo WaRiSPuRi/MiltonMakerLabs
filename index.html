@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milton Maker Lab — Free STEM education for Milton students</title>
+<meta name="description" content="Milton Maker Lab provides free Raspberry Pi robotics workshops to grades 5–8 students in Milton, Ontario. Each student receives their own SD card to keep their work. Priority access for newcomer families and underrepresented groups.">
+<link rel="icon" type="image/png" href="logo-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green-deep: #1F4D2E;
+  --green-mid: #2D6A41;
+  --green-sage: #7FB069;
+  --green-light: #A8D08D;
+  --green-pale: #E8F0E3;
+  --cream: #FAFAF7;
+  --paper: #F4F1E8;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4A4A;
+  --line: rgba(31, 77, 46, 0.15);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grid texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main, header, footer { position: relative; z-index: 1; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  background: rgba(250, 250, 247, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: padding 0.3s ease;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--green-deep);
+}
+
+.nav-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.nav-logo span {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--green-sage);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--green-deep); }
+.nav-links a:hover::after { width: 100%; }
+
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  padding: 140px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--green-mid);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--green-sage);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--green-deep);
+  margin-bottom: 40px;
+  max-width: 1100px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--green-sage);
+}
+
+.hero-sub {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--green-deep);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31, 77, 46, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--green-deep);
+  border: 1px solid var(--green-deep);
+}
+
+.btn-secondary:hover {
+  background: var(--green-deep);
+  color: var(--cream);
+}
+
+.btn-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* Hero stats strip */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 100px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  animation: fadeUp 1s 1s forwards;
+}
+
+.stat {
+  padding: 0 24px 0 0;
+  border-right: 1px solid var(--line);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 110px 20px 60px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 24px 0; margin-top: 60px; }
+  .stat { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-last-child(-n+2) { border-bottom: none; }
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 120px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  section { padding: 80px 20px; }
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--green-mid);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--green-sage);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--green-deep);
+  margin-bottom: 32px;
+  max-width: 900px;
+}
+
+.section-title em { font-style: italic; color: var(--green-sage); }
+
+.section-intro {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+
+/* ===== MISSION ===== */
+.mission {
+  background: var(--green-deep);
+  color: var(--cream);
+  max-width: none;
+  margin: 0;
+  padding: 120px 40px;
+}
+
+.mission-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mission .section-label { color: var(--green-light); }
+.mission .section-label::before { background: var(--green-light); }
+.mission .section-title { color: var(--cream); }
+.mission .section-title em { color: var(--green-light); }
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-top: 64px;
+}
+
+.mission-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  color: rgba(250, 250, 247, 0.85);
+}
+
+.mission-text p:first-child::first-letter {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 500;
+  float: left;
+  line-height: 0.9;
+  margin: 4px 12px 0 0;
+  color: var(--green-light);
+}
+
+.values-list { list-style: none; }
+
+.value-item {
+  padding: 24px 0;
+  border-top: 1px solid rgba(168, 208, 141, 0.2);
+}
+
+.value-item:last-child { border-bottom: 1px solid rgba(168, 208, 141, 0.2); }
+
+.value-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--green-light);
+  margin-bottom: 8px;
+}
+
+.value-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.value-desc {
+  font-size: 15px;
+  color: rgba(250, 250, 247, 0.7);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .mission-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ===== PROGRAMS ===== */
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.program-card {
+  padding: 40px 32px;
+  border-right: 1px solid var(--line);
+  position: relative;
+  transition: background 0.3s ease;
+  cursor: default;
+}
+
+.program-card:last-child { border-right: none; }
+
+.program-card:hover { background: var(--green-pale); }
+
+.program-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--green-mid);
+  margin-bottom: 32px;
+}
+
+.program-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  color: var(--green-deep);
+}
+
+.program-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 12px;
+  line-height: 1.15;
+}
+
+.program-week {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.program-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .program-card:nth-child(2) { border-right: none; }
+  .program-card:nth-child(1), .program-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 600px) {
+  .programs-grid { grid-template-columns: 1fr; }
+  .program-card { border-right: none; border-bottom: 1px solid var(--line); }
+  .program-card:last-child { border-bottom: none; }
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  background: var(--paper);
+  max-width: none;
+  margin: 0;
+  padding: 120px 40px;
+}
+
+.gallery-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.gallery-item {
+  background: var(--green-pale);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover { transform: scale(1.02); }
+
+.gallery-item-1 { grid-column: span 5; grid-row: span 2; min-height: 416px; }
+.gallery-item-2 { grid-column: span 4; }
+.gallery-item-3 { grid-column: span 3; }
+.gallery-item-4 { grid-column: span 4; }
+.gallery-item-5 { grid-column: span 3; }
+
+.gallery-placeholder {
+  text-align: center;
+  padding: 24px;
+}
+
+.gallery-placeholder-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 12px;
+  color: var(--green-mid);
+  opacity: 0.5;
+}
+
+.gallery-placeholder-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item-1 { grid-column: span 2; min-height: 240px; }
+  .gallery-item-2, .gallery-item-3, .gallery-item-4, .gallery-item-5 { grid-column: span 1; min-height: 160px; }
+}
+
+/* ===== COHORTS ===== */
+.cohorts-list {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.cohort-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 1fr auto;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  transition: padding 0.3s ease;
+}
+
+.cohort-row:hover { padding-left: 16px; }
+
+.cohort-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--green-deep);
+}
+
+.cohort-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--green-deep);
+}
+
+.cohort-meta {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.cohort-meta-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 4px;
+}
+
+.cohort-status {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-upcoming {
+  background: var(--green-pale);
+  color: var(--green-deep);
+  border: 1px solid var(--green-sage);
+}
+
+.status-active {
+  background: var(--green-sage);
+  color: var(--cream);
+}
+
+.status-complete {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .cohort-row { grid-template-columns: 50px 1fr; gap: 16px; row-gap: 8px; }
+  .cohort-row > * { grid-column: 2; }
+  .cohort-num { grid-column: 1; grid-row: 1 / span 4; font-size: 24px; }
+  .cohort-status { justify-self: start; margin-top: 8px; }
+}
+
+/* ===== SPONSORS ===== */
+.sponsors {
+  background: var(--green-deep);
+  color: var(--cream);
+  max-width: none;
+  margin: 0;
+  padding: 120px 40px;
+}
+
+.sponsors-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sponsors .section-label { color: var(--green-light); }
+.sponsors .section-label::before { background: var(--green-light); }
+.sponsors .section-title { color: var(--cream); }
+.sponsors .section-title em { color: var(--green-light); }
+.sponsors .section-intro { color: rgba(250, 250, 247, 0.7); }
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.tier-card {
+  background: rgba(250, 250, 247, 0.04);
+  border: 1px solid rgba(168, 208, 141, 0.2);
+  border-radius: 6px;
+  padding: 40px 32px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tier-card:hover {
+  background: rgba(250, 250, 247, 0.08);
+  border-color: var(--green-light);
+  transform: translateY(-4px);
+}
+
+.tier-card.featured {
+  background: rgba(168, 208, 141, 0.12);
+  border-color: var(--green-light);
+}
+
+.tier-badge {
+  position: absolute;
+  top: -10px;
+  right: 24px;
+  background: var(--green-light);
+  color: var(--green-deep);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-weight: 500;
+}
+
+.tier-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 16px;
+}
+
+.tier-price {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.tier-price-suffix {
+  font-size: 14px;
+  font-family: var(--sans);
+  color: rgba(250, 250, 247, 0.6);
+  margin-bottom: 32px;
+}
+
+.tier-benefits {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.tier-benefits li {
+  font-size: 14px;
+  color: rgba(250, 250, 247, 0.85);
+  padding: 10px 0;
+  padding-left: 24px;
+  position: relative;
+  border-top: 1px solid rgba(168, 208, 141, 0.15);
+  line-height: 1.4;
+}
+
+.tier-benefits li:first-child { border-top: none; }
+
+.tier-benefits li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: var(--green-light);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .tiers-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== CONTACT ===== */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 48px;
+  align-items: start;
+}
+
+.contact-info p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.contact-methods {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-method {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-method-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+}
+
+.contact-method-value {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--green-deep);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-method-value:hover { color: var(--green-sage); }
+
+.contact-cta {
+  background: var(--green-pale);
+  border-radius: 6px;
+  padding: 48px;
+  border: 1px solid var(--green-sage);
+}
+
+.contact-cta-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 16px;
+}
+
+.contact-cta-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.contact-cta-desc {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .contact-cta { padding: 32px 24px; }
+}
+
+/* ===== REGISTER ===== */
+.register-section {
+  background: var(--paper);
+  max-width: none;
+  margin: 0;
+  padding: 120px 40px;
+}
+
+.register-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-top: 48px;
+  align-items: start;
+}
+
+.register-info h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--green-deep);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.register-info p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.register-info ul {
+  list-style: none;
+  margin-top: 24px;
+}
+
+.register-info li {
+  padding: 12px 0;
+  padding-left: 28px;
+  position: relative;
+  font-size: 15px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+.register-info li:first-child { border-top: none; }
+
+.register-info li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  color: var(--green-sage);
+  font-weight: 500;
+}
+
+.register-form {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 40px;
+}
+
+.form-group { margin-bottom: 24px; }
+
+.form-group label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 8px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--cream);
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--green-sage);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-success {
+  background: var(--green-pale);
+  border: 1px solid var(--green-sage);
+  border-radius: 4px;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--green-deep);
+  margin-top: 16px;
+  display: none;
+}
+
+.form-success.show { display: block; }
+
+@media (max-width: 768px) {
+  .register-grid { grid-template-columns: 1fr; gap: 40px; }
+  .register-form { padding: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--green-deep);
+  color: var(--cream);
+  padding: 80px 40px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(168, 208, 141, 0.2);
+}
+
+.footer-brand img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.footer-brand-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+
+.footer-brand-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 16px;
+}
+
+.footer-brand-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(250, 250, 247, 0.7);
+  max-width: 320px;
+}
+
+.footer-col-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 20px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: rgba(250, 250, 247, 0.85);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--green-light); }
+
+.footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(250, 250, 247, 0.5);
+}
+
+.footer-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(250, 250, 247, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .footer-top { grid-template-columns: 1fr; }
+  footer { padding: 60px 20px 32px; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Decorative circuit element */
+.circuit-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.circuit-decoration.top-right {
+  top: 100px;
+  right: 0;
+  width: 280px;
+}
+
+.circuit-decoration.bottom-left {
+  bottom: 80px;
+  left: 0;
+  width: 200px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-logo">
+    <img src="logo-icon.png" alt="Milton Maker Lab logo">
+    <span>Milton Maker Lab</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#cohorts">Cohorts</a></li>
+    <li><a href="#sponsors">Sponsor</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="circuit-decoration top-right" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="140" cy="140" r="80" stroke="#1F4D2E" stroke-width="1"/>
+    <circle cx="140" cy="140" r="120" stroke="#1F4D2E" stroke-width="1"/>
+    <line x1="60" y1="140" x2="20" y2="140" stroke="#1F4D2E" stroke-width="1"/>
+    <line x1="220" y1="140" x2="260" y2="140" stroke="#1F4D2E" stroke-width="1"/>
+    <line x1="140" y1="60" x2="140" y2="20" stroke="#1F4D2E" stroke-width="1"/>
+    <line x1="140" y1="220" x2="140" y2="260" stroke="#1F4D2E" stroke-width="1"/>
+    <circle cx="20" cy="140" r="4" fill="#7FB069"/>
+    <circle cx="260" cy="140" r="4" fill="#7FB069"/>
+    <circle cx="140" cy="20" r="4" fill="#7FB069"/>
+    <circle cx="140" cy="260" r="4" fill="#7FB069"/>
+  </svg>
+
+  <div class="hero-tag">Milton, Ontario · Est. 2026</div>
+  <h1>Free hands-on tech education for Milton's <em>next generation</em> of builders.</h1>
+  <p class="hero-sub">A youth-led nonprofit teaching Raspberry Pi, Python, and electronics to grades 5–8. No cost. No prior experience required. Each student gets their own SD card to take their work home.</p>
+  
+  <div class="hero-actions">
+    <a href="#register" class="btn btn-primary">
+      Register a student
+      <svg class="btn-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#sponsors" class="btn btn-secondary">
+      Become a sponsor
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Cost to families</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5–8</div>
+      <div class="stat-label">Target grades</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Students per cohort</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1:4</div>
+      <div class="stat-label">Instructor ratio</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <div class="section-label reveal">Our mission</div>
+    <h2 class="section-title reveal">We close the STEM access gap <em>before it forms.</em></h2>
+    
+    <div class="mission-grid">
+      <div class="mission-text reveal">
+        <p>Private robotics camps in the Greater Toronto Area cost between three and six hundred dollars per week. For many Milton families, that puts hands-on engineering education out of reach — and by the time students reach high school, the gap between those who had early access and those who didn't is already too wide to close.</p>
+        <p>Milton Maker Lab exists to close that gap before it forms. We provide free, four-week workshop cohorts using real Raspberry Pi computers, teaching Python, circuits, and project-based problem solving. Each student gets their own SD card to save their work — they keep it forever, even though our hardware stays with the program. Priority access goes to newcomer families, lower-income households, and girls underrepresented in STEM.</p>
+        <p>We don't use toys. Students work with the same tools used by professional engineers. Respecting students means giving them tools that matter.</p>
+      </div>
+      
+      <ul class="values-list reveal">
+        <li class="value-item">
+          <div class="value-num">01 / Access first</div>
+          <div class="value-title">Cost is never a barrier</div>
+          <div class="value-desc">Every program is free at point of access. Equipment is provided. No prior experience required.</div>
+        </li>
+        <li class="value-item">
+          <div class="value-num">02 / Real tools</div>
+          <div class="value-title">No toys, only Raspberry Pis</div>
+          <div class="value-desc">Students write actual Python, build real circuits, and solve genuine engineering problems.</div>
+        </li>
+        <li class="value-item">
+          <div class="value-num">03 / Community over credentials</div>
+          <div class="value-title">Impact, not paperwork</div>
+          <div class="value-desc">We measure success by the students we reach and the projects they build — not by titles.</div>
+        </li>
+        <li class="value-item">
+          <div class="value-num">04 / Students teaching students</div>
+          <div class="value-title">Approachable instruction</div>
+          <div class="value-desc">Our instructors are high schoolers who recently learned this material themselves.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-label reveal">Our curriculum</div>
+  <h2 class="section-title reveal">Four sessions. From <em>"what's a Pi?"</em> to building.</h2>
+  <p class="section-intro reveal">Each cohort runs four 30-minute sessions over four weeks. Students get their own SD card to save and continue their work, and parents are invited to the final showcase.</p>
+
+  <div class="programs-grid reveal">
+    <div class="program-card">
+      <div class="program-num">01</div>
+      <svg class="program-icon" viewBox="0 0 48 48" fill="none">
+        <rect x="8" y="14" width="32" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="13" y="19" width="6" height="6" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="22" y1="20" x2="35" y2="20" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="22" y1="24" x2="32" y2="24" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="22" y1="28" x2="35" y2="28" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="program-week">Week 01</div>
+      <h3 class="program-title">Hello, Raspberry Pi</h3>
+      <p class="program-desc">Boot up, navigate Linux, and write your first Python program. Each student gets their own SD card with their name on it — their work saves automatically, ready for next week.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-num">02</div>
+      <svg class="program-icon" viewBox="0 0 48 48" fill="none">
+        <circle cx="16" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="16" y1="26" x2="16" y2="32" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="16" y1="32" x2="32" y2="32" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="28" y="28" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="14" y1="14" x2="14" y2="11" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="18" y1="14" x2="18" y2="11" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="program-week">Week 02</div>
+      <h3 class="program-title">Lights and buttons</h3>
+      <p class="program-desc">GPIO pins, voltage, and LEDs. Students wire their first circuit and control physical hardware with code they wrote.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-num">03</div>
+      <svg class="program-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8 L24 16 M16 12 L20 16 M32 12 L28 16 M12 20 L18 22 M36 20 L30 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="14" y="22" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="24" cy="30" r="3" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="program-week">Week 03</div>
+      <h3 class="program-title">Sensing the world</h3>
+      <p class="program-desc">Temperature, distance, and motion sensors. Students learn to read real-world data and make their projects respond to the environment.</p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-num">04</div>
+      <svg class="program-icon" viewBox="0 0 48 48" fill="none">
+        <path d="M16 32 L24 16 L32 32 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <line x1="24" y1="20" x2="24" y2="28" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="24" cy="32" r="1.5" fill="currentColor"/>
+        <line x1="10" y1="40" x2="38" y2="40" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <div class="program-week">Week 04</div>
+      <h3 class="program-title">Build and showcase</h3>
+      <p class="program-desc">Students design and present their own project — a motion-activated light, alarm system, or weather station. Each student takes home their SD card with all four weeks of work. Parents and sponsors invited.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gallery-inner">
+    <div class="section-label reveal">From the workshops</div>
+    <h2 class="section-title reveal">In the <em>making.</em></h2>
+    <p class="section-intro reveal">Photos and project highlights from each cohort. (Photos will appear here after our first sessions.)</p>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gallery-item-1">
+        <div class="gallery-placeholder">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M21 15 L16 10 L5 19" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-placeholder-text">Workshop in session</div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item-2">
+        <div class="gallery-placeholder">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-placeholder-text">Final showcase</div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item-3">
+        <div class="gallery-placeholder">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-placeholder-text">Student projects</div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item-4">
+        <div class="gallery-placeholder">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-placeholder-text">Hands-on building</div>
+        </div>
+      </div>
+      <div class="gallery-item gallery-item-5">
+        <div class="gallery-placeholder">
+          <svg class="gallery-placeholder-icon" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="10.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div class="gallery-placeholder-text">Group photo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COHORTS -->
+<section id="cohorts">
+  <div class="section-label reveal">Past and upcoming</div>
+  <h2 class="section-title reveal">Cohort <em>history.</em></h2>
+  <p class="section-intro reveal">A running record of every program we've run. Numbers update after each cohort closes.</p>
+
+  <div class="cohorts-list reveal">
+    <div class="cohort-row">
+      <div class="cohort-num">01</div>
+      <div>
+        <div class="cohort-meta-label">Cohort</div>
+        <div class="cohort-name">Pilot — Milton Public Library</div>
+      </div>
+      <div>
+        <div class="cohort-meta-label">Dates</div>
+        <div class="cohort-meta">Coming summer 2026</div>
+      </div>
+      <div>
+        <div class="cohort-meta-label">Students</div>
+        <div class="cohort-meta">4 spots</div>
+      </div>
+      <div>
+        <span class="cohort-status status-upcoming">Upcoming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section class="sponsors" id="sponsors">
+  <div class="sponsors-inner">
+    <div class="section-label reveal">Support our work</div>
+    <h2 class="section-title reveal">Sponsor a <em>cohort.</em> Fund a future engineer.</h2>
+    <p class="section-intro reveal">Every dollar goes directly to equipment, materials, and program delivery. Sponsorships keep workshops free for Milton families who need them most.</p>
+
+    <div class="tiers-grid reveal">
+      <div class="tier-card">
+        <div class="tier-name">Supporter</div>
+        <div class="tier-price">$100</div>
+        <div class="tier-price-suffix">covers SD cards and components for one cohort</div>
+        <ul class="tier-benefits">
+          <li>Name on our website sponsors page</li>
+          <li>Thank-you mention on Instagram</li>
+          <li>Quarterly impact updates</li>
+        </ul>
+      </div>
+
+      <div class="tier-card featured">
+        <div class="tier-badge">Most popular</div>
+        <div class="tier-name">Builder</div>
+        <div class="tier-price">$250</div>
+        <div class="tier-price-suffix">covers a full Raspberry Pi station for the program</div>
+        <ul class="tier-benefits">
+          <li>Logo on our website sponsors page</li>
+          <li>Logo on student handouts and materials</li>
+          <li>Dedicated thank-you post on Instagram</li>
+          <li>Quarterly impact updates</li>
+          <li>Invitation to student showcases</li>
+        </ul>
+      </div>
+
+      <div class="tier-card">
+        <div class="tier-name">Founding sponsor</div>
+        <div class="tier-price">$500<span style="font-size: 24px; color: rgba(250,250,247,0.5);">+</span></div>
+        <div class="tier-price-suffix">funds an entire 4-student cohort end to end</div>
+        <ul class="tier-benefits">
+          <li>All Builder tier benefits</li>
+          <li>Logo on student T-shirts</li>
+          <li>Featured "Sponsor Spotlight" blog post</li>
+          <li>Recognition in all media outreach</li>
+          <li>Founding sponsor designation (limited to 5)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 64px; padding-top: 48px; border-top: 1px solid rgba(168, 208, 141, 0.2); text-align: center;">
+      <div class="section-label reveal" style="justify-content: center; margin-bottom: 16px;">Get in touch</div>
+      <h3 class="reveal" style="font-family: var(--serif); font-size: 32px; color: var(--cream); margin-bottom: 24px; font-weight: 400;">Ready to sponsor?</h3>
+      <p class="reveal" style="color: rgba(250,250,247,0.7); max-width: 540px; margin: 0 auto 32px; font-size: 16px;">Email us directly. We'll reply within 48 hours with a sponsorship agreement and any questions answered.</p>
+      <a href="mailto:miltonmakerlabs@gmail.com?subject=Sponsorship%20Inquiry%20—%20Milton%20Maker%20Lab" class="btn btn-secondary reveal" style="background: var(--green-light); color: var(--green-deep); border-color: var(--green-light);">
+        miltonmakerlabs@gmail.com
+        <svg class="btn-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p style="margin-top: 24px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: rgba(250,250,247,0.4); text-transform: uppercase;">Note: We are a nonprofit initiative, not a CRA-registered charity. Sponsorships are typically deductible as business expenses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-section" id="register">
+  <div class="register-inner">
+    <div class="section-label reveal">Student registration</div>
+    <h2 class="section-title reveal">Sign up for an <em>upcoming cohort.</em></h2>
+    <p class="section-intro reveal">Spots are limited and assigned with priority for newcomer families and lower-income households. We'll be in touch within a week of registration.</p>
+
+    <div class="register-grid">
+      <div class="register-info reveal">
+        <h3>What to expect</h3>
+        <p>Each cohort runs four 30-minute sessions on weekends, typically at the Milton Public Library or a partner school. Cohorts are kept small at 4 students with a 1:4 instructor-to-student ratio for personalized attention.</p>
+        
+        <ul>
+          <li>Free for all students — no cost, no equipment to buy</li>
+          <li>Suitable for grades 5 through 8 (ages 10–14)</li>
+          <li>No prior coding or electronics experience needed</li>
+          <li>Each student gets their own SD card to save and take home their work</li>
+          <li>Parents welcome at the final showcase</li>
+          <li>Certificate of completion for every student</li>
+        </ul>
+
+        <p style="margin-top: 32px; font-size: 14px; color: var(--green-mid); font-style: italic;">If you're not sure your child is the right fit, register anyway — we'll talk it through.</p>
+      </div>
+
+      <form class="register-form reveal" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="parent-name">Parent / guardian name</label>
+          <input type="text" id="parent-name" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="student-name">Student name</label>
+          <input type="text" id="student-name" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="grade">Student grade</label>
+            <select id="grade" required>
+              <option value="">Select grade</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+              <option>Grade 7</option>
+              <option>Grade 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="school">School</label>
+            <input type="text" id="school">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Anything we should know? (optional)</label>
+          <textarea id="notes" placeholder="Allergies, accessibility needs, prior experience, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Submit registration
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="form-success" id="form-success">
+          Thanks for registering! We'll send you a confirmation email shortly with next steps.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT QUICK LINKS -->
+<section style="padding-bottom: 80px;">
+  <div class="section-label reveal">Get in touch</div>
+  <h2 class="section-title reveal">Questions? <em>We're here.</em></h2>
+  
+  <div class="contact-methods reveal" style="margin-top: 48px;">
+    <div class="contact-method">
+      <div>
+        <div class="contact-method-label">General inquiries</div>
+      </div>
+      <a href="mailto:miltonmakerlabs@gmail.com" class="contact-method-value">miltonmakerlabs@gmail.com</a>
+    </div>
+    <div class="contact-method">
+      <div>
+        <div class="contact-method-label">Sponsorships</div>
+      </div>
+      <a href="mailto:miltonmakerlabs@gmail.com?subject=Sponsorship%20Inquiry" class="contact-method-value">miltonmakerlabs@gmail.com</a>
+    </div>
+    <div class="contact-method">
+      <div>
+        <div class="contact-method-label">Instagram</div>
+      </div>
+      <a href="https://instagram.com/miltonmakerlabs" class="contact-method-value">@miltonmakerlabs</a>
+    </div>
+    <div class="contact-method">
+      <div>
+        <div class="contact-method-label">Service area</div>
+      </div>
+      <span class="contact-method-value" style="font-family: var(--sans); font-size: 16px; color: var(--ink-soft);">Milton, Ontario · Halton Region</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo-icon.png" alt="Milton Maker Lab">
+        <div class="footer-brand-name">Milton Maker Lab</div>
+        <div class="footer-brand-tag">Build · Code · Create</div>
+        <p class="footer-brand-desc">A youth-led nonprofit providing free Raspberry Pi robotics workshops for grades 5–8 in Milton, Ontario.</p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Programs</div>
+        <ul>
+          <li><a href="#programs">Curriculum</a></li>
+          <li><a href="#cohorts">Cohorts</a></li>
+          <li><a href="#register">Register</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Support</div>
+        <ul>
+          <li><a href="#sponsors">Sponsor us</a></li>
+          <li><a href="#mission">Our mission</a></li>
+          <li><a href="mailto:miltonmakerlabs@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Connect</div>
+        <ul>
+          <li><a href="https://instagram.com/miltonmakerlabs">Instagram</a></li>
+          <li><a href="mailto:miltonmakerlabs@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2026 Milton Maker Lab. A youth-led initiative based in Milton, Ontario.</div>
+      <div class="footer-meta">v1.0 · Built with care</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form handler
+function handleRegister(event) {
+  event.preventDefault();
+  const success = document.getElementById('form-success');
+  success.classList.add('show');
+  
+  // Build mailto with form data so submission goes to your email
+  const data = {
+    parent: document.getElementById('parent-name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    student: document.getElementById('student-name').value,
+    grade: document.getElementById('grade').value,
+    school: document.getElementById('school').value,
+    notes: document.getElementById('notes').value
+  };
+  
+  const body = `New cohort registration:\n\nParent: ${data.parent}\nEmail: ${data.email}\nPhone: ${data.phone}\n\nStudent: ${data.student}\nGrade: ${data.grade}\nSchool: ${data.school}\n\nNotes: ${data.notes}`;
+  
+  // Open email client with pre-filled message
+  setTimeout(() => {
+    window.location.href = `mailto:miltonmakerlabs@gmail.com?subject=New%20Cohort%20Registration%20-%20${encodeURIComponent(data.student)}&body=${encodeURIComponent(body)}`;
+  }, 800);
+}
+</script>
+
+</body>
+</html>
